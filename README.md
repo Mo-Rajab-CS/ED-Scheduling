@@ -1,17 +1,21 @@
 # ENCS3340 Emergency Department Scheduling
 
-This starter checks that Python can render a chart. The scheduler is still to be implemented.
+This first standard-mode demo traces one round-robin chromosome. Each station
+has one server. Fitness is the makespan in minutes. The genetic search is
+still to be implemented.
 
 ## Windows setup
-
-Run these commands once from the project folder in PowerShell.
 
     py -3.11 -m venv .venv
     .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-In PyCharm, open this folder and use the existing interpreter at
-`.venv\Scripts\python.exe`. Run main.py or use PowerShell.
+Use the existing interpreter at .venv/Scripts/python.exe in PyCharm.
+Run main.py for A, or run the following from the project folder in PowerShell.
 
-    .\.venv\Scripts\python.exe main.py
+    .\.venv\Scripts\python.exe main.py a
+    .\.venv\Scripts\python.exe main.py b
+    .\.venv\Scripts\python.exe main.py c
 
-Expect Python 3.11, Matplotlib 3.10.7 and a successful plot test.
+Rows follow gene order. Each visit starts once the patient and station are
+both available. The decoder does not insert visits into earlier idle gaps.
+Instance A should finish in 94 minutes.
