@@ -1,0 +1,56 @@
+{
+  "P1": [
+    {
+      "station": "Triage",
+      "duration": 5
+    },
+    {
+      "station": "Lab",
+      "duration": 12
+    },
+    {
+      "station": "Physician",
+      "duration": 15
+    },
+    {
+      "station": "Discharge",
+      "duration": 5
+    }
+  ],
+  "P2": [
+    {
+      "station": "Registration",
+      "duration": 4
+    },
+    {
+      "station": "Xray",
+      "duration": 10
+    },
+    {
+      "station": "Physician",
+      "duration": 20
+    },
+    {
+      "station": "Observation",
+      "duration": 30
+    }
+  ],
+  "P3": [
+    {
+      "station": "Triage",
+      "duration": 6
+    },
+    {
+      "station": "Physician",
+      "duration": 18
+    },
+    {
+      "station": "Lab",
+      "duration": 8
+    },
+    {
+      "station": "Discharge",
+      "duration": 4
+    }
+  ]
+}

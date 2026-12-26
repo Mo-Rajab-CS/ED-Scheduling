@@ -1,0 +1,154 @@
+{
+  "P1": [
+    {
+      "station": "Triage",
+      "duration": 5
+    },
+    {
+      "station": "Registration",
+      "duration": 4
+    },
+    {
+      "station": "Physician",
+      "duration": 15
+    },
+    {
+      "station": "Discharge",
+      "duration": 5
+    }
+  ],
+  "P2": [
+    {
+      "station": "Triage",
+      "duration": 6
+    },
+    {
+      "station": "Lab",
+      "duration": 10
+    },
+    {
+      "station": "Physician",
+      "duration": 12
+    },
+    {
+      "station": "Discharge",
+      "duration": 4
+    }
+  ],
+  "P3": [
+    {
+      "station": "Registration",
+      "duration": 3
+    },
+    {
+      "station": "Xray",
+      "duration": 15
+    },
+    {
+      "station": "Physician",
+      "duration": 20
+    },
+    {
+      "station": "Observation",
+      "duration": 30
+    }
+  ],
+  "P4": [
+    {
+      "station": "Triage",
+      "duration": 4
+    },
+    {
+      "station": "Physician",
+      "duration": 10
+    },
+    {
+      "station": "Lab",
+      "duration": 8
+    },
+    {
+      "station": "Physician",
+      "duration": 6
+    },
+    {
+      "station": "Discharge",
+      "duration": 3
+    }
+  ],
+  "P5": [
+    {
+      "station": "Triage",
+      "duration": 7
+    },
+    {
+      "station": "Registration",
+      "duration": 5
+    },
+    {
+      "station": "Xray",
+      "duration": 12
+    },
+    {
+      "station": "Observation",
+      "duration": 20
+    }
+  ],
+  "P6": [
+    {
+      "station": "Registration",
+      "duration": 4
+    },
+    {
+      "station": "Triage",
+      "duration": 5
+    },
+    {
+      "station": "Lab",
+      "duration": 15
+    },
+    {
+      "station": "Physician",
+      "duration": 18
+    },
+    {
+      "station": "Observation",
+      "duration": 25
+    }
+  ],
+  "P7": [
+    {
+      "station": "Triage",
+      "duration": 3
+    },
+    {
+      "station": "Physician",
+      "duration": 8
+    },
+    {
+      "station": "Discharge",
+      "duration": 4
+    }
+  ],
+  "P8": [
+    {
+      "station": "Triage",
+      "duration": 5
+    },
+    {
+      "station": "Xray",
+      "duration": 10
+    },
+    {
+      "station": "Lab",
+      "duration": 9
+    },
+    {
+      "station": "Physician",
+      "duration": 14
+    },
+    {
+      "station": "Discharge",
+      "duration": 6
+    }
+  ]
+}
