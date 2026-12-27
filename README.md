@@ -53,3 +53,29 @@ the busiest single-server station workload. Repeated visits count separately.
 The gap in minutes is makespan minus lower bound. The percentage divides
 this gap by the lower bound and multiplies by 100. A positive gap alone
 does not establish that a better schedule exists.
+
+## Mutation rate and population size experiments
+
+    .\.venv\Scripts\python.exe experiments.py
+
+Run both comparisons on A, B and C with seeds 42 through 46, crossover
+probability 0.90 and 100 generations.
+
+- Vary mutation probability (1%, 20%, 80%) with population fixed at 60.
+- Vary population size (10, 60, 150) with mutation fixed at 20%.
+
+Both comparisons use the same runs at population 60 and mutation 20%.
+There are 75 unique runs. Larger populations evaluate more chromosomes
+per generation, so this compares solutions at a fixed generation count.
+
+Results are saved in results/experiments/three_settings/. Rerunning replaces
+the matching files. Each comparison has its own summary CSV and chart.
+The charts average the best makespan at each generation over all five seeds.
+
+- summary.csv has one row per distinct configuration and instance. It reports
+  the best and mean final makespan, the best run's gap above the lower bound,
+  and the average generation when runs first reached their own final best.
+- runs.csv contains the settings and final makespan for every seed.
+- history.csv records each run's best and population mean for generations 0 to 100.
+- Each configuration folder contains the best run's schedule.csv, gantt.png
+  and convergence.png. Ties are resolved by taking the first seed.
