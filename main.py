@@ -49,7 +49,11 @@ def main():
         print(f"Initial population best: {ga.history[0]['best']} minutes")
         print(f"Final population average: {ga.history[-1]['average']:.2f} minutes")
 
-    schedule = Scheduler(patients).decode(chromosome)
+    scheduler = Scheduler(patients)
+    schedule = scheduler.decode(chromosome)
+    lower_bound = scheduler.calculate_lower_bound()
+    makespan = max(visit["end"] for visit in schedule)
+    gap = makespan - lower_bound
     print(f"{len(patients)} patients, {len(stations)} stations, {len(chromosome.genes)} genes")
     if args.trace:
         print("Gene  Patient  Station        Start   End")
@@ -64,7 +68,9 @@ def main():
         for error in errors:
             print(f"  - {error}")
 
-    if any(results.values()):
+    if gap < 0:
+        print(f"Makespan {makespan} is below the lower bound of {lower_bound} minutes.")
+    if any(results.values()) or gap < 0:
         print("Schedule status: INVALID")
         raise SystemExit(1)
     print("Schedule status: VALID")
@@ -77,6 +83,8 @@ def main():
         interactive=not args.no_show,
     )
     visualizer.print_schedule(schedule)
+    print(f"Lower bound: {lower_bound} minutes")
+    print(f"Gap above lower bound: {gap} minutes ({gap / lower_bound:.2%})")
     print("Gantt chart:", visualizer.plot_gantt_chart(schedule))
     if not args.trace:
         print("Convergence plot:", visualizer.plot_convergence(ga.history))

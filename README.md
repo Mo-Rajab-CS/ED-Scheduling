@@ -45,3 +45,11 @@ saves a Gantt chart, since there are no generations in that mode.
 
 Each visit starts once the patient and station
 are both available. The decoder does not insert visits into earlier idle gaps.
+
+## Standard makespan lower bound
+
+The lower bound is the larger of the longest patient service total and
+the busiest single-server station workload. Repeated visits count separately.
+The gap in minutes is makespan minus lower bound. The percentage divides
+this gap by the lower bound and multiplies by 100. A positive gap alone
+does not establish that a better schedule exists.
