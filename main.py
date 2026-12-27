@@ -3,10 +3,14 @@
 import argparse
 from pathlib import Path
 
+import matplotlib.pyplot as plt
+
 from algorithms.genetic_algorithm import GeneticAlgorithm
 from algorithms.scheduler import Scheduler
 from models.chromosome import Chromosome
 from utils.input_loader import load_instance
+from utils.validator import Validator
+from utils.visualizer import Visualizer
 
 
 def round_robin(patients):
@@ -28,6 +32,8 @@ def main():
     parser.add_argument("--generations", type=int, default=100)
     parser.add_argument("--crossover", type=float, default=0.9)
     parser.add_argument("--mutation", type=float, default=0.2)
+    parser.add_argument("--output", type=Path, default=Path(__file__).parent / "results")
+    parser.add_argument("--no-show", action="store_true", help="Save PNGs without opening charts")
     args = parser.parse_args()
     path = Path(__file__).parent / "instances" / f"instance_{args.instance}.json"
     patients, stations = load_instance(path)
@@ -45,11 +51,37 @@ def main():
 
     schedule = Scheduler(patients).decode(chromosome)
     print(f"{len(patients)} patients, {len(stations)} stations, {len(chromosome.genes)} genes")
-    print("Gene  Patient  Station        Start   End")
-    for i, visit in enumerate(schedule):
-        print(f"{i:4}  {visit['patient']:7}  {visit['station']:13} "
-              f"{visit['start']:5} {visit['end']:5}")
-    print(f"Makespan: {chromosome.fitness} minutes")
+    if args.trace:
+        print("Gene  Patient  Station        Start   End")
+        for i, visit in enumerate(schedule):
+            print(f"{i:4}  {visit['patient']:7}  {visit['station']:13} "
+                  f"{visit['start']:5} {visit['end']:5}")
+
+    results = Validator(patients).validate_schedule(schedule)
+    print("\nSchedule validation")
+    for check, errors in results.items():
+        print(f"{check}: {'FAILED' if errors else 'PASSED'}")
+        for error in errors:
+            print(f"  - {error}")
+
+    if any(results.values()):
+        print("Schedule status: INVALID")
+        raise SystemExit(1)
+    print("Schedule status: VALID")
+
+    run_name = "trace" if args.trace else f"seed_{args.seed}"
+    label = "Round-robin" if args.trace else f"Seed {args.seed}"
+    visualizer = Visualizer(
+        f"Instance {args.instance.upper()}   |   {label}",
+        args.output / path.stem / run_name,
+        interactive=not args.no_show,
+    )
+    visualizer.print_schedule(schedule)
+    print("Gantt chart:", visualizer.plot_gantt_chart(schedule))
+    if not args.trace:
+        print("Convergence plot:", visualizer.plot_convergence(ga.history))
+    if visualizer.interactive:
+        plt.show()
 
 
 if __name__ == "__main__":

@@ -31,5 +31,17 @@ the remaining positions in the other parent's order. One elite survives
 unchanged. The history list stores best and mean makespan from generation
 zero through the final generation.
 
-Output rows follow gene order. Each visit starts once the patient and station
+Charts open together in interactive Matplotlib windows. Use the toolbar to
+zoom or pan. Close the windows to finish, or use --no-show for PNGs only.
+
+    .\.venv\Scripts\python.exe main.py c --no-show
+
+After validation the program prints visits by station in start-time order.
+Each run saves gantt.png and convergence.png under results/instance_a/seed_42/
+for instance A and seed 42, with corresponding folders for other inputs.
+Reusing an instance and seed replaces its charts. Use --output results/trial2
+to keep a separate set. The --trace option also prints gene order and only
+saves a Gantt chart, since there are no generations in that mode.
+
+Each visit starts once the patient and station
 are both available. The decoder does not insert visits into earlier idle gaps.
