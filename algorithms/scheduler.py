@@ -28,19 +28,24 @@ class Scheduler:
     def decode(self, chromosome: Chromosome) -> list[dict]:
         chromosome.validate(self.patients)
         next_operation = {pid: 0 for pid in self.patients}
+
+        # tracks when each patient finishes its current operation and can proceed to the next one
         patient_free = {pid: 0 for pid in self.patients}
+        # tracks when each station finishes its current operation and becomes availabe to serve another patient
         station_free = {}
         schedule = []
 
         for pid in chromosome.genes:
-            index = next_operation[pid]
-            operation = self.patients[pid].operations[index]
+            operation_index = next_operation[pid]
+            operation = self.patients[pid].operations[operation_index]
             station = operation.station.name
 
+            # the start is the max between when the patient is available and station is available
+            # so the operation can start only when the patient is free and the station is free.
             start = max(patient_free[pid], station_free.get(station, 0))
             end = start + operation.duration
             schedule.append({
-                "patient": pid, "operation_index": index,
+                "patient": pid, "operation_index": operation_index,
                 "station": station, "start": start, "end": end,
             })
 

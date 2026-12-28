@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 
 from algorithms.scheduler import Scheduler
-from main import round_robin
+from models.chromosome import Chromosome
 from utils.input_loader import load_instance
 from utils.validator import Validator
 
@@ -12,7 +12,8 @@ class ValidatorTests(unittest.TestCase):
         path = Path(__file__).resolve().parents[1] / "instances" / "instance_a.json"
         patients, _ = load_instance(path)
         self.validator = Validator(patients)
-        self.rows = Scheduler(patients).decode(round_robin(patients))
+        genes = ["P1", "P2", "P3", "P1", "P2", "P3", "P1", "P2", "P3", "P1", "P2", "P3"]
+        self.rows = Scheduler(patients).decode(Chromosome(genes))
 
     def test_back_to_back_and_unordered_rows(self):
         self.assertEqual(self.rows[0]["end"], self.rows[2]["start"])
@@ -48,7 +49,11 @@ class ValidatorTests(unittest.TestCase):
     def test_repeated_station_visits(self):
         path = Path(__file__).resolve().parents[1] / "instances" / "instance_b.json"
         patients, _ = load_instance(path)
-        rows = Scheduler(patients).decode(round_robin(patients))
+        genes = []
+        for pid, patient in patients.items():
+            for operation in patient.operations:
+                genes.append(pid)
+        rows = Scheduler(patients).decode(Chromosome(genes))
         validator = Validator(patients)
         self.assertFalse(any(validator.validate_schedule(rows).values()))
         visits = [v for v in rows if v["patient"] == "P4" and v["station"] == "Physician"]

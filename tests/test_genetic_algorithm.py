@@ -3,8 +3,8 @@ from pathlib import Path
 
 from algorithms.genetic_algorithm import GeneticAlgorithm
 from algorithms.scheduler import Scheduler
-from main import round_robin
 from utils.input_loader import load_instance
+from models.chromosome import Chromosome
 
 
 def load_patients(case):
@@ -66,7 +66,8 @@ class GeneticAlgorithmTests(unittest.TestCase):
     def test_trace_and_zero_generations(self):
         patients = load_patients("a")
         ga = GeneticAlgorithm(patients, generations=0)
-        self.assertEqual(ga.evaluate_fitness(round_robin(patients)), 94)
+        genes = ["P1", "P2", "P3", "P1", "P2", "P3","P1", "P2", "P3", "P1", "P2", "P3"]
+        self.assertEqual(ga.evaluate_fitness(Chromosome(genes)), 94)
         best = ga.run()
         self.assertEqual(len(ga.history), 1)
         self.assertEqual(best.fitness, ga.history[0]["best"])
